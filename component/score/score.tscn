@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3 uid="uid://dek1jv356xfdh"]
+
+[ext_resource type="Script" path="res://component/score/score.gd" id="1_7e1oc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qmj0n"]
+
+[node name="Score" type="Panel"]
+custom_minimum_size = Vector2(152, 183)
+offset_right = 152.0
+offset_bottom = 183.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qmj0n")
+script = ExtResource("1_7e1oc")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 25
+
+[node name="TargetPanel" type="Panel" parent="VBox"]
+custom_minimum_size = Vector2(150, 80)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBox/TargetPanel"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="VBox/TargetPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/TargetPanel/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "TARGET"
+
+[node name="TargetScore" type="Label" parent="VBox/TargetPanel/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "1000"
+
+[node name="ScorePanel" type="Panel" parent="VBox"]
+custom_minimum_size = Vector2(150, 80)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBox/ScorePanel"]
+offset_right = 32.0
+offset_bottom = 32.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="VBox/ScorePanel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/ScorePanel/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "SCORE"
+
+[node name="Score" type="Label" parent="VBox/ScorePanel/MarginContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "1000"

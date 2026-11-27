@@ -29,6 +29,5 @@ script = ExtResource("1_dcjvy")
 name = "Neptune"
 role = 3
 instrument = 5
-description = "For each previous Synth, +1 mult"
 rarity = 1
 ability = SubResource("Resource_xj8v1")

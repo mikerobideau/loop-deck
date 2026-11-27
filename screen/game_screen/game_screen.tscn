@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://dbg3rkvwjsr6o"]
+[gd_scene load_steps=8 format=3 uid="uid://dbg3rkvwjsr6o"]
 
 [ext_resource type="Script" path="res://screen/game_screen/game_screen.gd" id="1_8q3pw"]
 [ext_resource type="PackedScene" uid="uid://3vrs0yc1s8lg" path="res://component/hand/hand.tscn" id="2_5af6g"]
 [ext_resource type="Script" path="res://screen/game_screen/controls.gd" id="2_iosp5"]
 [ext_resource type="Script" path="res://screen/game_screen/card_manager.gd" id="2_knte1"]
 [ext_resource type="PackedScene" uid="uid://blidhtor3fjsk" path="res://component/board/board.tscn" id="3_ro3h3"]
+[ext_resource type="PackedScene" uid="uid://dek1jv356xfdh" path="res://component/score/score.tscn" id="4_n6cth"]
 [ext_resource type="PackedScene" uid="uid://b42lcyj35kysu" path="res://deck/deck.tscn" id="5_f37o2"]
 
 [node name="GameScreen" type="Control"]
@@ -31,6 +32,23 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0.0588235, 1)
 
+[node name="ScoreContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(650, 300)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -16.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Score" parent="ScoreContainer" instance=ExtResource("4_n6cth")]
+layout_mode = 2
+
 [node name="Board" parent="." instance=ExtResource("3_ro3h3")]
 layout_mode = 1
 anchors_preset = 8
@@ -51,9 +69,13 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -32.0
+offset_top = -332.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
 [node name="DeckContainer" type="CenterContainer" parent="Bottom"]
 custom_minimum_size = Vector2(650, 0)
