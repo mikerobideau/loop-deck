@@ -6,6 +6,7 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4rp37"]
 
 [node name="Board" type="Panel"]
+custom_minimum_size = Vector2(1600, 300)
 offset_right = 1600.0
 offset_bottom = 300.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_4rp37")

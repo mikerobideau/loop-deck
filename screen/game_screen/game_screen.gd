@@ -3,10 +3,11 @@ extends Control
 
 @onready var card_manager = $CardManager
 @onready var controls = $Controls
-@onready var board = $Board
+@onready var board = $Center/Board
+@onready var hand_score = $Center/HandScore
 @onready var deck = $Bottom/DeckContainer/Deck
 @onready var hand = $Bottom/Hand
-#@onready var play_button = $Bottom/ActionContainer/PlayButton
+@onready var score = $ScoreContainer/Score
 
 func _ready():
 	deck.cards = CardFactory.create_standard_deck()
@@ -14,6 +15,9 @@ func _ready():
 	controls.register_slots(board.get_slots())
 	hand.card_drawn.connect(controls.register_card)
 	controls.card_moved.connect(_on_card_moved)
+	hand_score.hide_score()
+	score.target_score = 100
+	score.score = 0
 	hand.deck = deck
 	hand.deal()
 	#hand.get_slots()[0].get_card().grab_focus()
@@ -22,9 +26,20 @@ func _on_card_moved(card: Card, from_slot: Slot, to_slot: Slot):
 	pass
 
 func _on_play_button_pressed() -> void:
-	for card in board.get_cards():
+	hand_score.show_score()
+	for slot in board.get_slots():
+		var card = slot.get_card()
+		if !card:
+			continue
 		var effect = card_manager.get_effect(card, board.get_cards(), hand.get_cards(), deck.cards)
 		if effect is ScoreEffectResponse:
-			print_debug('effect: ' + str(effect.value) + ' ' + str(effect.type))	
+			slot.card_score_text = effect.text()
+			hand_score.update(effect)
 		else:
 			print_debug('effect is not score effect')
+		await get_tree().create_timer(1).timeout
+	score.score += hand_score.product()
+	hand_score.hide_score()
+	hand_score.reset()
+	board.clear_card_scores()
+	

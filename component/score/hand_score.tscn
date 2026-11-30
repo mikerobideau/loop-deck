@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmskhkwsth10h"]
+
+[ext_resource type="Script" path="res://component/score/hand_score.gd" id="1_accf2"]
+
+[node name="HandScore" type="Panel"]
+custom_minimum_size = Vector2(300, 50)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_accf2")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 0
+offset_right = 137.0
+offset_bottom = 52.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+
+[node name="X" type="Label" parent="CenterContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "x"
+
+[node name="MultLabel" type="Label" parent="CenterContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"

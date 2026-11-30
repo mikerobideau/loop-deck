@@ -15,3 +15,8 @@ func get_slots() -> Array[Slot]:
 	var slot_nodes: Array[Slot] = []
 	slot_nodes.assign(slots.get_children())
 	return slot_nodes
+	
+func clear_card_scores():
+	for slot in get_slots():
+		var card = slot.get_card()
+		slot.card_score_text = ''

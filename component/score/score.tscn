@@ -41,13 +41,13 @@ text = "TARGET"
 [node name="TargetScore" type="Label" parent="VBox/TargetPanel/MarginContainer/VBox"]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "1000"
 
 [node name="ScorePanel" type="Panel" parent="VBox"]
 custom_minimum_size = Vector2(150, 80)
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="VBox/ScorePanel"]
+layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
 theme_override_constants/margin_left = 8
@@ -66,4 +66,3 @@ text = "SCORE"
 [node name="Score" type="Label" parent="VBox/ScorePanel/MarginContainer/VBox"]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "1000"

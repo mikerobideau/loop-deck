@@ -7,7 +7,13 @@ signal clicked(slot: Slot)
 
 const FOCUS_COLOR = Color.WHITE
 
-@onready var card_container = $CardContainer
+@onready var card_container = $VBoxContainer/CardContainer
+@onready var card_score = $VBoxContainer/CardScore
+
+var card_score_text: String:
+	set(new_text):
+		card_score_text = new_text
+		card_score.text = card_score_text
 
 func _ready():
 	focus_entered.connect(queue_redraw)
