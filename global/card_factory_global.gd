@@ -9,8 +9,8 @@ func create_card(data: CardData) -> Card:
 	card.data = data
 	return card
 	
-func create_standard_deck() -> Array[Card]:
-	var cards: Array[Card] = []
+func create_standard_deck() -> Array[CardData]:
+	var cards: Array[CardData] = []
 	for data in StandardDeckData.cards:
-		cards.append(create_card(data))
+		cards.append(data.duplicate())
 	return cards

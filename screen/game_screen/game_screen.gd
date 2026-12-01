@@ -21,7 +21,7 @@ func _ready():
 	else:
 		for child in boss_container.get_children():
 			child.queue_free()
-	deck.cards = CardFactory.create_standard_deck()
+	deck.setup(CardFactory.create_standard_deck())
 	controls.register_slots(hand.get_slots())
 	controls.register_slots(board.get_slots())
 	hand.card_drawn.connect(controls.register_card)
@@ -53,4 +53,9 @@ func _on_play_button_pressed() -> void:
 	hand_score.hide_score()
 	hand_score.reset()
 	board.clear_card_scores()
+	_after_turn()
+	
+func _after_turn():
+	deck.discard(board.take_cards())
+	hand.deal()
 	

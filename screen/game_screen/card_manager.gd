@@ -1,7 +1,7 @@
 class_name CardManager
 extends Node
 
-func get_effect(card: Card, played_cards: Array[Card], hand: Array[Card], deck: Array[Card]) -> EffectResponse:
+func get_effect(card: Card, played_cards: Array[Card], hand: Array[Card], deck: Array[CardData]) -> EffectResponse:
 	var context = get_context(card, played_cards, hand, deck)
 	var ability = card.data.ability
 	if ability.effect is ScoreEffect:
@@ -9,7 +9,7 @@ func get_effect(card: Card, played_cards: Array[Card], hand: Array[Card], deck: 
 	else:
 		return EffectResponse.new()
 
-func get_context(card: Card, played_cards: Array[Card], hand: Array[Card], deck: Array[Card]) -> ConditionContext:
+func get_context(card: Card, played_cards: Array[Card], hand: Array[Card], deck: Array[CardData]) -> ConditionContext:
 	return ConditionContext.new(card, played_cards, hand, deck)
 
 func find_matches(context: ConditionContext) -> MatchResponse:

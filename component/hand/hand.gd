@@ -19,13 +19,18 @@ func get_cards() -> Array[Card]:
 			cards.append(card)
 	return cards
 
-func deal(n := HAND_SIZE):
-	for i in range(n):
-		var card = deck.draw()
+func deal():
+	var n = HAND_SIZE - get_cards().size()
+	for i in n:
 		var slot = _get_next_available_slot()
 		if !slot:
 			push_error('Hand Error: draw card did not find an available slot')
 			return
+		var data = deck.draw()
+		if data == null:
+			push_warning('Hand Warning: no cards remaining')
+			return
+		var card = CardFactory.create_card(data)
 		slot.set_card(card)
 		card_drawn.emit(card)
 		

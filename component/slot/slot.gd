@@ -53,3 +53,9 @@ func is_empty():
 	
 func set_highlight(on: bool):
 	modulate = Color(1.3, 1.3, 1.3) if on else Color.WHITE
+
+func take_card() -> Card:
+	var card := get_card()
+	if card:
+		card_container.remove_child(card)
+	return card
