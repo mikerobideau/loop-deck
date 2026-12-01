@@ -1,15 +1,26 @@
 class_name GameScreen
 extends Control
 
-@onready var card_manager = $CardManager
 @onready var controls = $Controls
+@onready var card_manager = $CardManager
 @onready var board = $Center/Board
 @onready var hand_score = $Center/HandScore
 @onready var deck = $Bottom/DeckContainer/Deck
 @onready var hand = $Bottom/Hand
 @onready var score = $ScoreContainer/Score
+@onready var boss_container = $BossContainer
+
+var boss: Boss
+
+var is_boss := true
 
 func _ready():
+	if is_boss:
+		boss = BossFactory.create_boss()
+		boss_container.add_child(boss)
+	else:
+		for child in boss_container.get_children():
+			child.queue_free()
 	deck.cards = CardFactory.create_standard_deck()
 	controls.register_slots(hand.get_slots())
 	controls.register_slots(board.get_slots())

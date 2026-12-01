@@ -23,6 +23,5 @@ script = ExtResource("1_7lb27")
 name = "Diner"
 role = 3
 instrument = 7
-description = "+2 mult"
 rarity = 0
 ability = SubResource("Resource_0xmrj")

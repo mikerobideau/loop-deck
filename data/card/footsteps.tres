@@ -23,6 +23,5 @@ script = ExtResource("1_pee5c")
 name = "Footsteps"
 role = 0
 instrument = 0
-description = "+10 points"
 rarity = 2
 ability = SubResource("Resource_jqpk1")

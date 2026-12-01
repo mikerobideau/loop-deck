@@ -29,6 +29,5 @@ script = ExtResource("1_hqlsm")
 name = "Boombox"
 role = 1
 instrument = 1
-description = "For each previous drums, +5 points"
 rarity = 0
 ability = SubResource("Resource_t1gcn")
