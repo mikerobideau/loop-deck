@@ -1,7 +1,13 @@
 class_name Rig
 extends Panel
 
+var reverb = preload("res://data/gear/reverb.tres")
+
 @onready var slots = $Slots
+
+func _ready():
+	var slot = get_slots()[0]
+	slot.set_card(CardFactory.create_gear(reverb))
 
 func get_cards() -> Array[Card]:
 	var cards: Array[Card] = []

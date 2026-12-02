@@ -2,7 +2,7 @@ class_name CardFactoryGlobal
 extends Node
 
 var CardScene = preload("res://component/card/card.tscn")
-var GearScene = preload("res://asset/gear/1x/gear.png")
+var GearScene = preload("res://component/card/gear.tscn")
 var StandardDeckData = preload("res://data/deck/standard_deck.tres")
 
 func create_card(data: CardData) -> Card:
@@ -10,7 +10,7 @@ func create_card(data: CardData) -> Card:
 	card.data = data
 	return card
 
-func create_gear(data: GearData) -> Card:
+func create_gear(data: GearData) -> Gear:
 	var gear = GearScene.instantiate()
 	gear.data = data
 	return gear
