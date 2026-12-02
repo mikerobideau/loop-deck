@@ -1,16 +1,31 @@
 class_name CardManager
 extends Node
 
-func get_effect(card: Card, played_cards: Array[Card], hand: Array[Card], deck: Array[CardData]) -> EffectResponse:
-	var context = get_context(card, played_cards, hand, deck)
+func get_effect(card: Card, slot_index: int, board: Array[Card], hand: Array[Card], deck: Array[CardData]) -> EffectResponse:
+	var context = get_context(card, slot_index, board, hand, deck)
 	var ability = card.data.ability
+	if ability == null:
+		return null
+	if ability.active_condition and !ability.active_condition.is_active(context):
+		return null
 	if ability.effect is ScoreEffect:
 		return get_score_effect(context)
 	else:
-		return EffectResponse.new()
+		return null
 
-func get_context(card: Card, played_cards: Array[Card], hand: Array[Card], deck: Array[CardData]) -> ConditionContext:
-	return ConditionContext.new(card, played_cards, hand, deck)
+func get_context(card: Card, slot_index: int, board: Array[Card], hand: Array[Card], deck: Array[CardData]) -> ConditionContext:
+	var played: Array[Card] = []
+	for c in board:
+		if c:
+			played.append(c)
+	var context = ConditionContext.new()
+	context.card = card
+	context.slot_idnex = slot_index
+	context.board = board
+	context.hand = hand
+	context.deck = deck
+	context.played_cards = played
+	return context
 
 func find_matches(context: ConditionContext) -> MatchResponse:
 	return context.card.data.ability.match_condition.find_matches(context)

@@ -10,6 +10,14 @@ func get_cards() -> Array[Card]:
 		if card:
 			cards.append(card)
 	return cards
+	
+#get card array including nulls
+func get_cards_by_slot() -> Array[Card]:
+	var cards: Array[Card] = []
+	for slot in get_slots():
+		var card = slot.get_card()
+		cards.append(card)
+	return cards
 
 func get_slots() -> Array[Slot]:
 	var slot_nodes: Array[Slot] = []
