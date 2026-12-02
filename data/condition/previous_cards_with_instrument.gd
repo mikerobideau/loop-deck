@@ -1,7 +1,7 @@
 class_name PreviousCardsWithInstrument
 extends MatchCondition
 
-@export var instrument: CardData.Instrument
+@export var instrument: LoopData.Instrument
 
 func find_matches(context: ConditionContext) -> MatchResponse:
 	var response = MatchResponse.new()
@@ -13,4 +13,4 @@ func find_matches(context: ConditionContext) -> MatchResponse:
 	return response
 	
 func description() -> String:
-	return 'for each previous ' + CardData.instrument_text(instrument)
+	return 'for each previous ' + LoopData.instrument_text(instrument)

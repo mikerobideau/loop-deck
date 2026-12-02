@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LoopData" load_steps=8 format=3 uid="uid://dckkoscqmgbt8"]
+
+[ext_resource type="Script" path="res://data/active_condition/always.gd" id="1_rlqjn"]
+[ext_resource type="Script" path="res://component/ability/score_effect.gd" id="2_xxnnn"]
+[ext_resource type="Script" path="res://component/ability/ability.gd" id="3_qppgr"]
+[ext_resource type="Script" path="res://component/card/loop_data.gd" id="4_4g41o"]
+
+[sub_resource type="Resource" id="Resource_7784i"]
+script = ExtResource("1_rlqjn")
+
+[sub_resource type="Resource" id="Resource_3ot7x"]
+script = ExtResource("2_xxnnn")
+type = 0
+value = 5
+
+[sub_resource type="Resource" id="Resource_7rkbn"]
+script = ExtResource("3_qppgr")
+active_condition = SubResource("Resource_7784i")
+effect = SubResource("Resource_3ot7x")
+
+[resource]
+script = ExtResource("4_4g41o")
+role = 0
+instrument = 1
+name = "Boombox"
+rarity = 0
+ability = SubResource("Resource_7rkbn")

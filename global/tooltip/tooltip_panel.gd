@@ -13,9 +13,9 @@ func setup(data: CardData):
 	title.text = data.name
 	rarity_chip.color = Rarity.color_of(data.rarity)
 	rarity_chip.text = Rarity.text_of(data.rarity)
-	instrument_chip.text = CardData.instrument_text(data.instrument)
+	instrument_chip.text = LoopData.instrument_text(data.instrument)
 	instrument_chip.color = Style.INSTRUMENT_COLOR
-	role_chip.text = CardData.role_text(data.role)
+	role_chip.text = LoopData.role_text(data.role)
 	role_chip.color = Style.ROLE_COLOR
 	description.text = data.description
 	

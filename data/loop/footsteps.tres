@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LoopData" load_steps=8 format=3 uid="uid://dgvh8ydks81sy"]
+
+[ext_resource type="Script" path="res://data/active_condition/always.gd" id="1_yf4vn"]
+[ext_resource type="Script" path="res://component/ability/score_effect.gd" id="2_2o1ru"]
+[ext_resource type="Script" path="res://component/ability/ability.gd" id="3_ti34u"]
+[ext_resource type="Script" path="res://component/card/loop_data.gd" id="4_wnr6y"]
+
+[sub_resource type="Resource" id="Resource_7yeh7"]
+script = ExtResource("1_yf4vn")
+
+[sub_resource type="Resource" id="Resource_8m5s8"]
+script = ExtResource("2_2o1ru")
+type = 1
+value = 1
+
+[sub_resource type="Resource" id="Resource_2dval"]
+script = ExtResource("3_ti34u")
+active_condition = SubResource("Resource_7yeh7")
+effect = SubResource("Resource_8m5s8")
+
+[resource]
+script = ExtResource("4_wnr6y")
+role = 0
+instrument = 0
+name = "Footsteps"
+rarity = 0
+ability = SubResource("Resource_2dval")

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LoopData" load_steps=10 format=3 uid="uid://h62w1phslat7"]
+
+[ext_resource type="Script" path="res://data/active_condition/always.gd" id="1_vtiu4"]
+[ext_resource type="Script" path="res://component/ability/score_effect.gd" id="2_ol0qf"]
+[ext_resource type="Script" path="res://data/condition/previous_cards_with_instrument.gd" id="3_64d4k"]
+[ext_resource type="Script" path="res://component/ability/ability.gd" id="4_22pjt"]
+[ext_resource type="Script" path="res://component/card/loop_data.gd" id="5_7grld"]
+
+[sub_resource type="Resource" id="Resource_e8gbs"]
+script = ExtResource("1_vtiu4")
+
+[sub_resource type="Resource" id="Resource_jx0io"]
+script = ExtResource("2_ol0qf")
+type = 1
+value = 1
+
+[sub_resource type="Resource" id="Resource_tlkmt"]
+script = ExtResource("3_64d4k")
+instrument = 5
+
+[sub_resource type="Resource" id="Resource_5ekdq"]
+script = ExtResource("4_22pjt")
+active_condition = SubResource("Resource_e8gbs")
+match_condition = SubResource("Resource_tlkmt")
+effect = SubResource("Resource_jx0io")
+
+[resource]
+script = ExtResource("5_7grld")
+role = 0
+instrument = 5
+name = "Diner"
+rarity = 0
+ability = SubResource("Resource_5ekdq")
