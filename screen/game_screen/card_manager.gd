@@ -1,7 +1,7 @@
 class_name CardManager
 extends Node
 
-func get_effect(card: Card, slot_index: int, board: Array[Card], hand: Array[Card], deck: Array[CardData]) -> EffectResponse:
+func get_effect(card: Card, slot_index: int, board: Array[Card], hand: Array[Card], deck: Array[Card]) -> EffectResponse:
 	var context = get_context(card, slot_index, board, hand, deck)
 	var ability = card.data.ability
 	if ability == null:
@@ -13,14 +13,14 @@ func get_effect(card: Card, slot_index: int, board: Array[Card], hand: Array[Car
 	else:
 		return null
 
-func get_context(card: Card, slot_index: int, board: Array[Card], hand: Array[Card], deck: Array[CardData]) -> ConditionContext:
+func get_context(card: Card, slot_index: int, board: Array[Card], hand: Array[Card], deck: Array[Card]) -> ConditionContext:
 	var played: Array[Card] = []
 	for c in board:
 		if c:
 			played.append(c)
 	var context = ConditionContext.new()
 	context.card = card
-	context.slot_idnex = slot_index
+	context.slot_index = slot_index
 	context.board = board
 	context.hand = hand
 	context.deck = deck

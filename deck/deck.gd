@@ -35,8 +35,12 @@ func discard(cards: Array[CardData]):
 	discard_pile.append_array(cards)
 	changed.emit()
 	
-func all_cards() -> Array[CardData]:
-	return draw_pile + discard_pile
+func all_cards() -> Array[Card]:
+	var all: Array[Card] = []
+	var all_data = draw_pile + discard_pile
+	for card in all_data:
+		all.append(CardFactory.create_card(card))
+	return all
 	
 func draw_count():
 	return draw_pile.size()

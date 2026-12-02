@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="MatchCondition" load_steps=2 format=3 uid="uid://crlkpnxtvnjex"]
+
+[ext_resource type="Script" path="res://component/ability/match_condition.gd" id="1_m50ed"]
+
+[resource]
+script = ExtResource("1_m50ed")

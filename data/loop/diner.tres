@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://data/active_condition/always.gd" id="1_vtiu4"]
 [ext_resource type="Script" path="res://component/ability/score_effect.gd" id="2_ol0qf"]
-[ext_resource type="Script" path="res://data/condition/previous_cards_with_instrument.gd" id="3_64d4k"]
+[ext_resource type="Script" path="res://data/match_condition/previous_cards_with_instrument.gd" id="3_64d4k"]
 [ext_resource type="Script" path="res://component/ability/ability.gd" id="4_22pjt"]
 [ext_resource type="Script" path="res://component/card/loop_data.gd" id="5_7grld"]
 

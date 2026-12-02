@@ -13,14 +13,11 @@ const DELAY = 0.5
 @onready var score = $ScoreContainer/Score
 @onready var boss_container = $BossContainer
 
-var boss: Boss
-
-var is_boss := true
+var is_boss := false
 
 func _ready():
 	if is_boss:
-		boss = BossFactory.create_boss()
-		boss_container.add_child(boss)
+		boss_container.add_child(BossFactory.create_boss())
 	else:
 		for child in boss_container.get_children():
 			child.queue_free()
@@ -66,10 +63,11 @@ func _on_play_button_pressed() -> void:
 	hand_score.hide_score()
 	hand_score.reset()
 	board.clear_card_scores()
+	rig.clear_card_scores()
 	_after_turn()
 
 func _play_slot(slot: Slot, i: int, board_cards: Array[Card], hand_cards: Array[Card], deck_cards: Array[Card]):
-	var effect = card_manager.get_effect(slot.get_card(), board_cards, hand_cards, deck_cards)
+	var effect = card_manager.get_effect(slot.get_card(), i, board_cards, hand_cards, deck_cards)
 	if effect is ScoreEffectResponse:
 		_handle_score_effect(slot, effect)
 	else:
