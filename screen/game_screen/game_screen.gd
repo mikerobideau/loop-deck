@@ -3,8 +3,9 @@ extends Control
 
 @onready var controls = $Controls
 @onready var card_manager = $CardManager
-@onready var board = $Center/Board
-@onready var hand_score = $Center/HandScore
+@onready var rig = $Center/VBox/Rig
+@onready var board = $Center/VBox/Board
+@onready var hand_score = $Center/VBox/HandScore
 @onready var deck = $Bottom/DeckContainer/Deck
 @onready var hand = $Bottom/Hand
 @onready var score = $ScoreContainer/Score

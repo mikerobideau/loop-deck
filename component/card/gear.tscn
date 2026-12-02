@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1lbo805kckde"]
+
+[ext_resource type="Script" path="res://component/card/gear.gd" id="1_082at"]
+[ext_resource type="Texture2D" uid="uid://dfljf7ex3tpeo" path="res://asset/gear/1x/gear.png" id="2_ov2ph"]
+
+[node name="Gear" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_082at")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_ov2ph")

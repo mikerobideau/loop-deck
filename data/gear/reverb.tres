@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GearData" load_steps=8 format=3 uid="uid://cj0qdxjnltode"]
+
+[ext_resource type="Script" path="res://component/card/gear_data.gd" id="1_f1ylo"]
+[ext_resource type="Script" path="res://data/active_condition/always.gd" id="1_fqfqk"]
+[ext_resource type="Script" path="res://component/ability/score_effect.gd" id="2_fsv8o"]
+[ext_resource type="Script" path="res://component/ability/ability.gd" id="3_4ylio"]
+
+[sub_resource type="Resource" id="Resource_kdx8r"]
+script = ExtResource("1_fqfqk")
+
+[sub_resource type="Resource" id="Resource_nbnjb"]
+script = ExtResource("2_fsv8o")
+type = 0
+value = 5
+
+[sub_resource type="Resource" id="Resource_donvj"]
+script = ExtResource("3_4ylio")
+active_condition = SubResource("Resource_kdx8r")
+effect = SubResource("Resource_nbnjb")
+
+[resource]
+script = ExtResource("1_f1ylo")
+name = "Reverb"
+rarity = 0
+ability = SubResource("Resource_donvj")
