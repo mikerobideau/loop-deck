@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://bgs32ywb1nnbx"]
+[gd_scene load_steps=5 format=3 uid="uid://bgs32ywb1nnbx"]
 
 [ext_resource type="Script" path="res://component/slot/slot.gd" id="1_kflb7"]
 [ext_resource type="PackedScene" uid="uid://gatcamj2vjgq" path="res://component/score/card_score.tscn" id="2_6328f"]
+[ext_resource type="PackedScene" uid="uid://b6iu53n7yokop" path="res://component/ui/pricetag.tscn" id="3_tvxfn"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_crqsl"]
 
@@ -25,6 +26,10 @@ size_flags_horizontal = 4
 custom_minimum_size = Vector2(200, 300)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="Pricetag" parent="VBoxContainer" instance=ExtResource("3_tvxfn")]
+visible = false
+layout_mode = 2
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

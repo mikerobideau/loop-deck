@@ -2,6 +2,7 @@ class_name Slot
 extends Panel
 
 signal clicked(slot: Slot)
+signal buy_button_pressed(card: Card)
 #signal card_dragged_into_slot(card: Card, slot: Slot)
 #signal card_dragged_out_of_slot(card: Card, slot: Slot)
 
@@ -9,6 +10,7 @@ const FOCUS_COLOR = Color.WHITE
 
 @onready var card_container = $VBoxContainer/CardContainer
 @onready var card_score = $VBoxContainer/CardScore
+@onready var pricetag = $VBoxContainer/Pricetag
 
 var card_score_text: String:
 	set(new_text):
@@ -19,6 +21,7 @@ func _ready():
 	focus_entered.connect(queue_redraw)
 	focus_exited.connect(queue_redraw)
 	card_container.child_order_changed.connect(_update_focus)
+	pricetag.buy_button_pressed.connect(_on_buy_button_pressed)
 	_update_focus()
 	
 func _draw():
@@ -59,3 +62,9 @@ func take_card() -> Card:
 	if card:
 		card_container.remove_child(card)
 	return card
+	
+func show_pricetag():
+	pricetag.visible = true
+
+func _on_buy_button_pressed():
+	buy_button_pressed.emit(get_card())

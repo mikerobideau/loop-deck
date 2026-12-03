@@ -2,17 +2,23 @@ class_name GameScreen
 extends Control
 
 const DELAY = 0.5
+const STARTING_MONEY = 10
+
+var BoardScene = preload("res://component/board/board.tscn")
+var ShopScene = preload("res://component/board/shop.tscn")
 
 @onready var controls = $Controls
 @onready var card_manager = $CardManager
+@onready var money = $MoneyContainer/Money
 @onready var rig = $Center/VBox/Rig
-@onready var board = $Center/VBox/Board
+@onready var board_and_shop = $Center/VBox/BoardAndShop
 @onready var hand_score = $Center/VBox/HandScore
 @onready var deck = $Bottom/DeckContainer/Deck
 @onready var hand = $Bottom/Hand
 @onready var score = $ScoreContainer/Score
 @onready var boss_container = $BossContainer
-
+var board: Board
+var shop: Shop
 var is_boss := false
 
 func _ready():
@@ -21,9 +27,10 @@ func _ready():
 	else:
 		for child in boss_container.get_children():
 			child.queue_free()
+	money.earn(STARTING_MONEY)
 	deck.setup(CardFactory.create_standard_deck())
 	controls.register_slots(hand.get_slots())
-	controls.register_slots(board.get_slots())
+	_setup_shop()
 	hand.card_drawn.connect(controls.register_card)
 	controls.card_moved.connect(_on_card_moved)
 	hand_score.hide_score()
@@ -32,6 +39,28 @@ func _ready():
 	hand.deck = deck
 	hand.deal()
 	#hand.get_slots()[0].get_card().grab_focus()
+	
+func _setup_board():
+	_clear_board_and_shop()
+	board = BoardScene.instantiate()
+	board_and_shop.add_child(board)
+	controls.register_slots(board.get_slots())
+
+func _setup_shop():
+	_clear_board_and_shop()
+	shop = ShopScene.instantiate()
+	board_and_shop.add_child(shop)
+	shop.purchase_requested.connect(_on_purchase_requested)
+	
+func _clear_board_and_shop():
+	for child in board_and_shop.get_children():
+		child.queue_free()
+		
+func _on_purchase_requested(card: Card):
+	if money.purchase(card.data.get_cost()):
+		print_debug('purchased!')
+	else:
+		print_debug('not purchased!')
 
 func _on_card_moved(card: Card, from_slot: Slot, to_slot: Slot):
 	pass
@@ -81,3 +110,4 @@ func _handle_score_effect(slot: Slot, effect: ScoreEffectResponse):
 func _after_turn():
 	deck.discard(board.take_cards())
 	hand.deal()
+	_setup_shop()

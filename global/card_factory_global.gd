@@ -15,6 +15,9 @@ func create_gear(data: GearData) -> Gear:
 	gear.data = data
 	return gear
 	
+func random() -> Card:
+	return create_card(StandardDeckData.cards.pick_random())
+	
 func create_standard_deck() -> Array[CardData]:
 	var cards: Array[CardData] = []
 	for data in StandardDeckData.cards:

@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://3vrs0yc1s8lg" path="res://component/hand/hand.tscn" id="2_5af6g"]
 [ext_resource type="Script" path="res://screen/game_screen/controls.gd" id="2_iosp5"]
 [ext_resource type="Script" path="res://screen/game_screen/card_manager.gd" id="2_knte1"]
-[ext_resource type="PackedScene" uid="uid://blidhtor3fjsk" path="res://component/board/board.tscn" id="3_ro3h3"]
 [ext_resource type="PackedScene" uid="uid://dek1jv356xfdh" path="res://component/score/score.tscn" id="4_n6cth"]
 [ext_resource type="PackedScene" uid="uid://q5uow2eij5wk" path="res://component/board/rig.tscn" id="5_08ybb"]
 [ext_resource type="PackedScene" uid="uid://b42lcyj35kysu" path="res://deck/deck.tscn" id="5_f37o2"]
+[ext_resource type="PackedScene" uid="uid://chgf3kbmfp8jh" path="res://component/money/money.tscn" id="5_jqpbi"]
 [ext_resource type="PackedScene" uid="uid://dmskhkwsth10h" path="res://component/score/hand_score.tscn" id="6_3xk2t"]
 
 [node name="GameScreen" type="Control"]
@@ -51,6 +51,19 @@ grow_vertical = 2
 [node name="Score" parent="ScoreContainer" instance=ExtResource("4_n6cth")]
 layout_mode = 2
 
+[node name="MoneyContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(650, 300)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -650.0
+offset_bottom = 300.0
+grow_horizontal = 0
+
+[node name="Money" parent="MoneyContainer" instance=ExtResource("5_jqpbi")]
+layout_mode = 2
+
 [node name="Center" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 5
@@ -69,7 +82,8 @@ theme_override_constants/separation = 50
 [node name="Rig" parent="Center/VBox" instance=ExtResource("5_08ybb")]
 layout_mode = 2
 
-[node name="Board" parent="Center/VBox" instance=ExtResource("3_ro3h3")]
+[node name="BoardAndShop" type="Control" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
 [node name="HandScore" parent="Center/VBox" instance=ExtResource("6_3xk2t")]

@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6iu53n7yokop"]
+
+[ext_resource type="Script" path="res://component/ui/pricetag.gd" id="1_2a7cr"]
+
+[node name="Pricetag" type="VBoxContainer"]
+custom_minimum_size = Vector2(200, 50)
+offset_right = 200.0
+offset_bottom = 75.0
+theme_override_constants/separation = 25
+script = ExtResource("1_2a7cr")
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -12.5
+offset_right = 100.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HeaderSmall"
+text = "$0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuyButton" type="Button" parent="."]
+layout_mode = 2
+text = "BUY"
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]
