@@ -153,6 +153,7 @@ func _after_turn():
 		is_game_over = true
 		game_over.emit()
 	elif _is_round_complete():
+		print_debug('round complete')
 		round_complete.emit()
 	else:
 		deck.discard(board.take_cards())
