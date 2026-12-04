@@ -37,22 +37,18 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0.0588235, 1)
 
-[node name="ScoreContainer" type="CenterContainer" parent="."]
-custom_minimum_size = Vector2(650, 300)
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -16.0
-offset_bottom = 16.0
-grow_horizontal = 0
-grow_vertical = 2
+[node name="TurnDiscardContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(560, 200)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Score" parent="ScoreContainer" instance=ExtResource("4_n6cth")]
+[node name="VBox" type="VBoxContainer" parent="TurnDiscardContainer"]
 layout_mode = 2
+
+[node name="TurnsRemaining" type="Label" parent="TurnDiscardContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
 
 [node name="MoneyContainer" type="CenterContainer" parent="."]
 custom_minimum_size = Vector2(650, 300)
@@ -99,6 +95,23 @@ layout_mode = 0
 layout_mode = 2
 
 [node name="Prompt" parent="Center/VBox" instance=ExtResource("10_4vhwo")]
+layout_mode = 2
+
+[node name="ScoreContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(650, 300)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -650.0
+offset_top = -150.0
+offset_bottom = 150.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Score" parent="ScoreContainer" instance=ExtResource("4_n6cth")]
 layout_mode = 2
 
 [node name="Bottom" type="MarginContainer" parent="."]

@@ -1,6 +1,9 @@
 class_name GameScreen
 extends Control
 
+signal game_over()
+signal round_complete()
+
 enum State {
 	TURN,
 	SCORING,
@@ -9,6 +12,7 @@ enum State {
 
 const DELAY = 0.5
 const STARTING_MONEY = 10
+const TURNS = 3
 
 var BoardScene = preload("res://component/board/board.tscn")
 var ShopScene = preload("res://component/board/shop.tscn")
@@ -16,6 +20,7 @@ var ShopScene = preload("res://component/board/shop.tscn")
 @onready var controls = $Controls
 @onready var card_manager = $CardManager
 @onready var money = $MoneyContainer/Money
+@onready var turns_remaining_label = $TurnDiscardContainer/VBox/TurnsRemaining
 @onready var rig = $Center/VBox/Rig
 @onready var board = $Center/VBox/BoardAndShop/Board
 @onready var shop = $Center/VBox/BoardAndShop/Shop
@@ -28,11 +33,21 @@ var ShopScene = preload("res://component/board/shop.tscn")
 @onready var play_button = $Bottom/ActionContainer/PlayButton
 @onready var exit_shop_button = $Bottom/ActionContainer/ExitShopButton
 
+var turns_remaining:
+	set(new_value):
+		turns_remaining = new_value
+		turns_remaining_label.text = str(turns_remaining) + ' turns remaining'
+			
+var is_game_over := false:
+	set(new_value):
+		is_game_over = new_value
+		_set_interactive()
+		
 var is_boss := false
 var state: State:
 	set(new_value):
 		state = new_value
-		_set_interactive(state != State.SCORING)
+		_set_interactive()
 		match state:
 			State.TURN:
 				_setup_turn()
@@ -45,6 +60,7 @@ var state: State:
 
 func _ready():
 	_setup_boss()
+	turns_remaining = TURNS
 	money.earn(STARTING_MONEY)
 	deck.setup(CardFactory.create_standard_deck())
 	controls.register_slots(hand.get_slots())
@@ -57,7 +73,8 @@ func _ready():
 	hand.deal()
 	#hand.get_slots()[0].get_card().grab_focus()
 	
-func _set_interactive(is_interactive: bool):
+func _set_interactive():
+	var is_interactive = state != State.SCORING and is_game_over == false
 	var mode = Node.PROCESS_MODE_INHERIT if is_interactive else Node.PROCESS_MODE_DISABLED
 	board.process_mode = mode
 	hand.process_mode = mode
@@ -130,9 +147,17 @@ func _handle_score_effect(slot: Slot, effect: ScoreEffectResponse):
 	hand_score.update(effect)
 	
 func _after_turn():
-	deck.discard(board.take_cards())
-	hand.deal()
-	state = State.SHOP
+	turns_remaining -= 1
+	if _is_game_over():
+		print_debug('game over')
+		is_game_over = true
+		game_over.emit()
+	elif _is_round_complete():
+		round_complete.emit()
+	else:
+		deck.discard(board.take_cards())
+		hand.deal()
+		state = State.SHOP
 
 #-------------------------------------------------------------------------------
 #SHOP
@@ -167,3 +192,14 @@ func _setup_boss():
 	else:
 		for child in boss_container.get_children():
 			child.queue_free()
+
+
+#-------------------------------------------------------------------------------
+#WIN/LOSS
+#-------------------------------------------------------------------------------
+
+func _is_game_over():
+	return turns_remaining == 0
+	
+func _is_round_complete():
+	return score.score >= score.target_score
