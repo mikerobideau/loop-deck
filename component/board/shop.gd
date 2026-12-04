@@ -5,10 +5,7 @@ signal purchase_requested(card: Card)
 
 @onready var slots = $Slots
 
-func _ready():
-	_populate()
-
-func _populate():
+func reroll():
 	for slot in get_slots():
 		var card = CardFactory.random()
 		slot.set_card(card)	

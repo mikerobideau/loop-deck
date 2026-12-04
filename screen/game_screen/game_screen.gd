@@ -1,6 +1,12 @@
 class_name GameScreen
 extends Control
 
+enum State {
+	TURN,
+	SCORING,
+	SHOP
+}
+
 const DELAY = 0.5
 const STARTING_MONEY = 10
 
@@ -11,28 +17,39 @@ var ShopScene = preload("res://component/board/shop.tscn")
 @onready var card_manager = $CardManager
 @onready var money = $MoneyContainer/Money
 @onready var rig = $Center/VBox/Rig
-@onready var board_and_shop = $Center/VBox/BoardAndShop
+@onready var board = $Center/VBox/BoardAndShop/Board
+@onready var shop = $Center/VBox/BoardAndShop/Shop
 @onready var hand_score = $Center/VBox/HandScore
+@onready var prompt = $Center/VBox/Prompt 
 @onready var deck = $Bottom/DeckContainer/Deck
 @onready var hand = $Bottom/Hand
 @onready var score = $ScoreContainer/Score
 @onready var boss_container = $BossContainer
-var board: Board
-var shop: Shop
+@onready var play_button = $Bottom/ActionContainer/PlayButton
+@onready var exit_shop_button = $Bottom/ActionContainer/ExitShopButton
+
 var is_boss := false
+var state: State:
+	set(new_value):
+		state = new_value
+		_set_interactive(state != State.SCORING)
+		match state:
+			State.TURN:
+				_setup_turn()
+			State.SHOP:
+				_setup_shop()
+			State.SCORING:
+				_setup_scoring()
+			_:
+				push_warning('Game screen - unknown state')
 
 func _ready():
-	if is_boss:
-		boss_container.add_child(BossFactory.create_boss())
-	else:
-		for child in boss_container.get_children():
-			child.queue_free()
+	_setup_boss()
 	money.earn(STARTING_MONEY)
 	deck.setup(CardFactory.create_standard_deck())
 	controls.register_slots(hand.get_slots())
-	_setup_shop()
+	_setup_turn()
 	hand.card_drawn.connect(controls.register_card)
-	controls.card_moved.connect(_on_card_moved)
 	hand_score.hide_score()
 	score.target_score = 100
 	score.score = 0
@@ -40,32 +57,37 @@ func _ready():
 	hand.deal()
 	#hand.get_slots()[0].get_card().grab_focus()
 	
-func _setup_board():
-	_clear_board_and_shop()
-	board = BoardScene.instantiate()
-	board_and_shop.add_child(board)
-	controls.register_slots(board.get_slots())
-
-func _setup_shop():
-	_clear_board_and_shop()
-	shop = ShopScene.instantiate()
-	board_and_shop.add_child(shop)
-	shop.purchase_requested.connect(_on_purchase_requested)
-	
-func _clear_board_and_shop():
-	for child in board_and_shop.get_children():
-		child.queue_free()
-		
-func _on_purchase_requested(card: Card):
-	if money.purchase(card.data.get_cost()):
-		print_debug('purchased!')
+func _set_interactive(is_interactive: bool):
+	var mode = Node.PROCESS_MODE_INHERIT if is_interactive else Node.PROCESS_MODE_DISABLED
+	board.process_mode = mode
+	hand.process_mode = mode
+	if not is_interactive:
+		controls.clear_selection()
+		get_viewport().gui_release_focus()
+		play_button.disabled = true
 	else:
-		print_debug('not purchased!')
+		play_button.disabled = false
 
-func _on_card_moved(card: Card, from_slot: Slot, to_slot: Slot):
-	pass
+#-------------------------------------------------------------------------------
+#TURN
+#-------------------------------------------------------------------------------
+	
+func _setup_turn():
+	prompt.text = 'Play up to 4 cards'
+	board.show()
+	shop.hide()
+	controls.register_slots(board.get_slots())
+	play_button.visible = true
+	exit_shop_button.visible = false
+
+#-------------------------------------------------------------------------------
+#SCORING
+#-------------------------------------------------------------------------------
+func _setup_scoring():
+	prompt.text = ''
 
 func _on_play_button_pressed() -> void:
+	state = State.SCORING
 	hand_score.show_score()
 	var board_cards = board.get_cards_by_slot()
 	var hand_cards = hand.get_cards()
@@ -93,7 +115,7 @@ func _on_play_button_pressed() -> void:
 	hand_score.reset()
 	board.clear_card_scores()
 	rig.clear_card_scores()
-	_after_turn()
+	_after_turn()	
 
 func _play_slot(slot: Slot, i: int, board_cards: Array[Card], hand_cards: Array[Card], deck_cards: Array[Card]):
 	var effect = card_manager.get_effect(slot.get_card(), i, board_cards, hand_cards, deck_cards)
@@ -106,8 +128,42 @@ func _play_slot(slot: Slot, i: int, board_cards: Array[Card], hand_cards: Array[
 func _handle_score_effect(slot: Slot, effect: ScoreEffectResponse):
 	slot.card_score_text = effect.text()
 	hand_score.update(effect)
-		
+	
 func _after_turn():
 	deck.discard(board.take_cards())
 	hand.deal()
-	_setup_shop()
+	state = State.SHOP
+
+#-------------------------------------------------------------------------------
+#SHOP
+#-------------------------------------------------------------------------------
+
+func _setup_shop():
+	prompt.text = 'Buy cards'
+	shop.reroll()
+	board.hide()
+	shop.show()
+	shop.purchase_requested.connect(_on_purchase_requested)
+	exit_shop_button.visible = true
+	play_button.visible = false
+	
+func _on_purchase_requested(card: Card):
+	if money.purchase(card.data.get_cost()):
+		deck.add(card.data)
+		card.queue_free()
+	else:
+		print_debug('not purchased!')
+	
+func _on_exit_shop_button_pressed() -> void:
+	state = State.TURN
+	
+#-------------------------------------------------------------------------------
+#BOSS
+#-------------------------------------------------------------------------------
+	
+func _setup_boss():
+	if is_boss:
+		boss_container.add_child(BossFactory.create_boss())
+	else:
+		for child in boss_container.get_children():
+			child.queue_free()

@@ -30,9 +30,14 @@ func register_slots(new_slots: Array):
 		slot.clicked.connect(_on_slot_clicked)
 		
 func register_card(card: Card):
+	card.draggable = true
 	card.drag_started.connect(_on_drag_started)
 	card.drag_ended.connect(_on_drag_ended)
 	card.clicked.connect(_on_card_clicked)
+	
+func clear_selection():
+	_select(null)
+	_highlight(null)
 		
 func _on_slot_clicked(slot: Slot):
 	if selected_card and slot.is_empty():

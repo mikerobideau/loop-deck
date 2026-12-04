@@ -3,7 +3,6 @@ extends Panel
 
 signal changed
 
-var cards: Array[CardData]
 var draw_pile: Array[CardData]
 var discard_pile: Array[CardData]
 
@@ -47,6 +46,9 @@ func draw_count():
 	
 func discard_count():
 	return discard_pile.size()
+	
+func add(card_data: CardData):
+	draw_pile.append(card_data)
 		
 func _reshuffle_discard():
 	if discard_pile.is_empty():

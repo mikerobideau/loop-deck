@@ -26,6 +26,7 @@ var drop_accepted := false
 var pressing := false
 var press_global : Vector2
 var selected := false
+var draggable := false
 
 var data: CardData:
 	set(new_data):
@@ -39,7 +40,7 @@ func _ready():
 	focus_exited.connect(_on_focus_exited)
 
 func _process(delta: float):
-	if pressing and not dragging and get_global_mouse_position().distance_to(press_global) > DRAG_THRESHOLD:
+	if pressing and draggable and not dragging and get_global_mouse_position().distance_to(press_global) > DRAG_THRESHOLD:
 		pressing = false
 		_start_drag()
 	if dragging:

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://itjk8dbxfiha"]
+
+[node name="Prompt" type="Label"]
+custom_minimum_size = Vector2(0, 175)
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+vertical_alignment = 1
