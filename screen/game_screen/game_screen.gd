@@ -13,6 +13,7 @@ enum State {
 const DELAY = 0.5
 const STARTING_MONEY = 10
 const TURNS = 3
+const DISCARDS = 2
 
 var BoardScene = preload("res://component/board/board.tscn")
 var ShopScene = preload("res://component/board/shop.tscn")
@@ -21,6 +22,7 @@ var ShopScene = preload("res://component/board/shop.tscn")
 @onready var card_manager = $CardManager
 @onready var money = $MoneyContainer/Money
 @onready var turns_remaining_label = $TurnDiscardContainer/VBox/TurnsRemaining
+@onready var discards_remaining_label = $TurnDiscardContainer/VBox/DiscardsRemaining
 @onready var rig = $Center/VBox/Rig
 @onready var board = $Center/VBox/BoardAndShop/Board
 @onready var shop = $Center/VBox/BoardAndShop/Shop
@@ -30,13 +32,19 @@ var ShopScene = preload("res://component/board/shop.tscn")
 @onready var hand = $Bottom/Hand
 @onready var score = $ScoreContainer/Score
 @onready var boss_container = $BossContainer
-@onready var play_button = $Bottom/ActionContainer/PlayButton
-@onready var exit_shop_button = $Bottom/ActionContainer/ExitShopButton
+@onready var play_button = $Bottom/ActionContainer/HBox/PlayButton
+@onready var exit_shop_button = $Bottom/ActionContainer/HBox/ExitShopButton
+@onready var discard_button = $Bottom/ActionContainer/HBox/DiscardButton
 
 var turns_remaining:
 	set(new_value):
 		turns_remaining = new_value
 		turns_remaining_label.text = str(turns_remaining) + ' turns remaining'
+			
+var discards_remaining:
+	set(new_value):
+		discards_remaining = new_value
+		discards_remaining_label.text = str(discards_remaining) + ' discards remaining'
 			
 var is_game_over := false:
 	set(new_value):
@@ -61,9 +69,11 @@ var state: State:
 func _ready():
 	_setup_boss()
 	turns_remaining = TURNS
+	discards_remaining = DISCARDS
 	money.earn(STARTING_MONEY)
 	deck.setup(CardFactory.create_standard_deck())
 	controls.register_slots(hand.get_slots())
+	controls.selection_changed.connect(_on_selection_changed)
 	_setup_turn()
 	hand.card_drawn.connect(controls.register_card)
 	hand_score.hide_score()
@@ -95,8 +105,20 @@ func _setup_turn():
 	shop.hide()
 	controls.register_slots(board.get_slots())
 	play_button.visible = true
+	discard_button.visible = true
 	exit_shop_button.visible = false
+	
+func _on_selection_changed(cards: Array[Card]):
+	discard_button.disabled = discards_remaining == 0 or cards.is_empty() 
 
+func _on_discard_button_pressed() -> void:
+	if discards_remaining > 0:
+		discards_remaining -= 1
+		var cards: Array[Card] = controls.get_selected_cards()
+		controls.clear_selection()
+		deck.discard(hand.take_cards(cards))
+		hand.deal()
+		
 #-------------------------------------------------------------------------------
 #SCORING
 #-------------------------------------------------------------------------------
@@ -177,6 +199,7 @@ func _setup_shop():
 	shop.purchase_requested.connect(_on_purchase_requested)
 	exit_shop_button.visible = true
 	play_button.visible = false
+	discard_button.visible = true
 	
 func _on_purchase_requested(card: Card):
 	if money.purchase(card.data.get_cost()):

@@ -50,6 +50,10 @@ layout_mode = 2
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
 
+[node name="DiscardsRemaining" type="Label" parent="TurnDiscardContainer/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+
 [node name="MoneyContainer" type="CenterContainer" parent="."]
 custom_minimum_size = Vector2(650, 300)
 layout_mode = 1
@@ -146,14 +150,25 @@ custom_minimum_size = Vector2(650, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="PlayButton" type="Button" parent="Bottom/ActionContainer"]
+[node name="HBox" type="VBoxContainer" parent="Bottom/ActionContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Bottom/ActionContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "PLAY"
 
-[node name="ExitShopButton" type="Button" parent="Bottom/ActionContainer"]
+[node name="DiscardButton" type="Button" parent="Bottom/ActionContainer/HBox"]
 layout_mode = 2
+size_flags_horizontal = 4
+text = "DISCARD"
+
+[node name="ExitShopButton" type="Button" parent="Bottom/ActionContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Exit Shop"
 
 [node name="BossContainer" type="Control" parent="."]
@@ -165,5 +180,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[connection signal="pressed" from="Bottom/ActionContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="Bottom/ActionContainer/ExitShopButton" to="." method="_on_exit_shop_button_pressed"]
+[connection signal="pressed" from="Bottom/ActionContainer/HBox/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Bottom/ActionContainer/HBox/DiscardButton" to="." method="_on_discard_button_pressed"]
+[connection signal="pressed" from="Bottom/ActionContainer/HBox/ExitShopButton" to="." method="_on_exit_shop_button_pressed"]

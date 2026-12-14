@@ -43,3 +43,13 @@ func _get_next_available_slot():
 	for slot in slots.get_children():
 		if slot.is_empty():
 			return slot
+
+func take_cards(cards: Array[Card]) -> Array[CardData]:
+	var taken: Array[CardData] = []
+	for slot in get_slots():
+		var card := slot.get_card()
+		if card and card in cards:
+			slot.take_card()
+			taken.append(card.data)
+			card.queue_free()
+	return taken

@@ -2,9 +2,10 @@ class_name Controls
 extends Node2D
 
 signal card_moved(card: Card, from_slot: Slot, to_slot: Slot)
+signal selection_changed(cards: Array[Card])
 
 var dragged_card: Card
-var selected_card: Card
+var selected_cards: Array[Card] = []
 var source_slot: Slot
 var highlight_slot: Slot = null
 var slots: Array[Slot] = []
@@ -12,50 +13,61 @@ var slots: Array[Slot] = []
 func _process(_delta: float):
 	if dragged_card:
 		_highlight(_best_slot())
-	elif selected_card:
-		_highlight(_slot_under_mouse())
+	elif selected_cards.size() == 1:
 		var focused := get_viewport().gui_get_focus_owner()
 		if focused is Slot and focused.is_empty():
 			_highlight(focused)
 		else:
 			_highlight(_slot_under_mouse())
+	else: 
+		_highlight(null)
 		
 func _unhandled_input(event: InputEvent):
 	if event.is_action_pressed('ui_cancel') or event.is_action_pressed('cancel'):
-		_select(null)
+		clear_selection()
+
+func get_selected_cards() -> Array[Card]:
+	return selected_cards.duplicate()
 
 func register_slots(new_slots: Array):
 	for slot in new_slots:
 		slots.append(slot as Slot)
 		slot.clicked.connect(_on_slot_clicked)
+		slot.tree_exiting.connect(func(): slots.erase(slot))
 		
 func register_card(card: Card):
 	card.draggable = true
 	card.drag_started.connect(_on_drag_started)
 	card.drag_ended.connect(_on_drag_ended)
 	card.clicked.connect(_on_card_clicked)
+	card.tree_exiting.connect(_deselect.bind(card))
 	
 func clear_selection():
-	_select(null)
-	_highlight(null)
+	for card in selected_cards.duplicate():
+		_deselect(card)
+		
+func _deselect(card: Card):
+	if card not in selected_cards:
+		return
+	selected_cards.erase(card)
+	card.set_selected(false)
+	if selected_cards.is_empty():
+		_highlight(null)
+	selection_changed.emit(selected_cards)
 		
 func _on_slot_clicked(slot: Slot):
-	if selected_card and slot.is_empty():
-		var card := selected_card
-		_select(null)
+	var card = selected_cards[0] if selected_cards.size() == 1 else null
+	if card and slot.is_empty():
+		clear_selection()
 		_place(card, card.get_parent().get_parent() as Slot, slot)
 		
 func _on_card_clicked(card: Card):
-	_select(null if card == selected_card else card)
-	
-func _select(card: Card):
-	if selected_card:
-		selected_card.set_selected(false)
-	selected_card = card
-	if selected_card:
-		selected_card.set_selected(true)
+	if card in selected_cards:
+		_deselect(card)
 	else:
-		_highlight(null)
+		selected_cards.append(card)
+		card.set_selected(true)
+		selection_changed.emit(selected_cards)
 		
 func _place(card: Card, from_slot: Slot, to_slot: Slot):
 	to_slot.set_card(card)
@@ -68,7 +80,7 @@ func _best_slot():
 	var best_slot: Slot = null
 	var best_area = 0.0
 	for slot in slots:
-		if not slot.is_empty():
+		if not slot.is_visible_in_tree() or not slot.is_empty():
 			continue
 		var area := card_rect.intersection(slot.get_global_rect()).get_area()
 		if area > best_area:
@@ -79,7 +91,7 @@ func _best_slot():
 func _slot_under_mouse() -> Slot:
 	var mouse_pos = get_global_mouse_position()
 	for slot in slots:
-		if slot.is_empty() and slot.get_global_rect().has_point(mouse_pos):
+		if slot.is_visible_in_tree() and slot.is_empty() and slot.get_global_rect().has_point(mouse_pos):
 			return slot
 	return null
 
@@ -93,7 +105,7 @@ func _highlight(slot: Slot):
 		slot.set_highlight(true)
 	
 func _on_drag_started(card: Card):
-	_select(null)
+	clear_selection()
 	dragged_card = card
 	source_slot = card.get_parent().get_parent() as Slot
 	
