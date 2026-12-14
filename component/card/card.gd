@@ -12,8 +12,6 @@ const SCALE_NORMAL = Vector2(1.0, 1.0)
 const SCALE_LARGE = Vector2(1.05, 1.05)
 const Z_RAISED = 10
 
-@onready var name_label = $TopContainer/Name
-
 static var any_dragging := false
 
 var scale_tween: Tween
@@ -31,13 +29,16 @@ var draggable := false
 var data: CardData:
 	set(new_data):
 		data = new_data
-		_update_label()
+		_on_data_set()
 
 func _ready():
 	pivot_offset = size / 2
-	_update_label()
+	_on_data_set()
 	focus_entered.connect(_on_focus_entered)
 	focus_exited.connect(_on_focus_exited)
+	
+func _on_data_set():
+	pass
 
 func _process(delta: float):
 	if pressing and draggable and not dragging and get_global_mouse_position().distance_to(press_global) > DRAG_THRESHOLD:
@@ -140,10 +141,6 @@ func _scale(new_scale: Vector2):
 	scale_tween = create_tween()
 	scale_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	scale_tween.tween_property(self, 'scale', new_scale, 0.2)
-	
-func _update_label():
-	if name_label and data:
-		name_label.text = data.name
 
 func _update_z():
 	z_index = Z_RAISED if (pressing or dragging or moving or selected) else 0

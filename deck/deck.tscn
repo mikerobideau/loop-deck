@@ -1,11 +1,11 @@
 [gd_scene load_steps=3 format=3 uid="uid://b42lcyj35kysu"]
 
 [ext_resource type="Script" path="res://deck/deck.gd" id="1_l0qhn"]
+[ext_resource type="Texture2D" uid="uid://b7yalj5gt37sl" path="res://asset/loop/template/1x/background.png" id="1_wgfv3"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5q14m"]
-bg_color = Color(1, 1, 1, 1)
-
-[node name="Deck" type="Panel"]
+[node name="Deck" type="TextureRect"]
 custom_minimum_size = Vector2(200, 300)
-theme_override_styles/panel = SubResource("StyleBoxFlat_5q14m")
+offset_right = 200.0
+offset_bottom = 300.0
+texture = ExtResource("1_wgfv3")
 script = ExtResource("1_l0qhn")

@@ -135,6 +135,9 @@ func _on_play_button_pressed() -> void:
 	_after_turn()	
 
 func _play_slot(slot: Slot, i: int, board_cards: Array[Card], hand_cards: Array[Card], deck_cards: Array[Card]):
+	var base_score_effect = card_manager.get_base_score_effect(slot.get_card())
+	_handle_score_effect(slot, base_score_effect)
+	await get_tree().create_timer(DELAY).timeout
 	var effect = card_manager.get_effect(slot.get_card(), i, board_cards, hand_cards, deck_cards)
 	if effect is ScoreEffectResponse:
 		_handle_score_effect(slot, effect)

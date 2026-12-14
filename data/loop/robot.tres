@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LoopData" load_steps=9 format=3 uid="uid://crsxdd1etlbeo"]
+
+[ext_resource type="Script" path="res://data/active_condition/always.gd" id="1_3g7j6"]
+[ext_resource type="Script" path="res://component/card/loop_data.gd" id="1_in5ox"]
+[ext_resource type="Script" path="res://component/ability/score_effect.gd" id="2_3q0xl"]
+[ext_resource type="Script" path="res://component/ability/ability.gd" id="3_q0orq"]
+[ext_resource type="Texture2D" uid="uid://drhycvd6rjeil" path="res://asset/loop/art/1x/robot.png" id="4_ibo4k"]
+
+[sub_resource type="Resource" id="Resource_5c55r"]
+script = ExtResource("1_3g7j6")
+
+[sub_resource type="Resource" id="Resource_y084l"]
+script = ExtResource("2_3q0xl")
+type = 0
+value = 5
+
+[sub_resource type="Resource" id="Resource_47hna"]
+script = ExtResource("3_q0orq")
+active_condition = SubResource("Resource_5c55r")
+effect = SubResource("Resource_y084l")
+
+[resource]
+script = ExtResource("1_in5ox")
+role = 0
+instrument = 0
+art = ExtResource("4_ibo4k")
+value = 3
+name = "Robot"
+rarity = 0
+ability = SubResource("Resource_47hna")

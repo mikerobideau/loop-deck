@@ -10,6 +10,8 @@ const GAP := 12.0
 @onready var description = $Body/VBoxContainer/DescriptionContainer/Description
 
 func setup(data: CardData):
+	if !data:
+		return
 	title.text = data.name
 	rarity_chip.color = Rarity.color_of(data.rarity)
 	rarity_chip.text = Rarity.text_of(data.rarity)

@@ -1,5 +1,5 @@
 class_name Deck
-extends Panel
+extends TextureRect
 
 signal changed
 

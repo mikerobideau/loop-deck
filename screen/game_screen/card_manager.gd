@@ -43,3 +43,9 @@ func get_score_effect(context: ConditionContext) -> ScoreEffectResponse:
 		total = score_effect.value
 	response.value = total
 	return response
+
+func get_base_score_effect(card: Card) -> ScoreEffectResponse:
+	var response = ScoreEffectResponse
+	response.type = ScoreEffect.Type.POINTS
+	response.value = card.data.value
+	return response

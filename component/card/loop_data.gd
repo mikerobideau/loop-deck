@@ -21,6 +21,8 @@ enum Instrument {
 
 @export var role: Role
 @export var instrument: Instrument
+@export var art: Texture2D
+@export var value: int
 
 static func role_text(value: Role) -> String:
 	return str(Role.find_key(value)).capitalize()
