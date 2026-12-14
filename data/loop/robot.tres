@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://component/card/loop_data.gd" id="1_in5ox"]
 [ext_resource type="Script" path="res://component/ability/score_effect.gd" id="2_3q0xl"]
 [ext_resource type="Script" path="res://component/ability/ability.gd" id="3_q0orq"]
-[ext_resource type="Texture2D" uid="uid://drhycvd6rjeil" path="res://asset/loop/art/1x/robot.png" id="4_ibo4k"]
+[ext_resource type="Texture2D" uid="uid://drhycvd6rjeil" path="res://asset/loop/art/1x/robot.png" id="4_yvtwp"]
 
 [sub_resource type="Resource" id="Resource_5c55r"]
 script = ExtResource("1_3g7j6")
@@ -23,7 +23,7 @@ effect = SubResource("Resource_y084l")
 script = ExtResource("1_in5ox")
 role = 0
 instrument = 0
-art = ExtResource("4_ibo4k")
+art = ExtResource("4_yvtwp")
 value = 3
 name = "Robot"
 rarity = 0

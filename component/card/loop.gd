@@ -4,7 +4,7 @@ extends Card
 @onready var value_label = $Value
 @onready var name_label = $Name
 @onready var rarity_label = $Rarity
-@onready var art = $Swirl
+@onready var art = $Art
 
 func _on_data_set():
 	_update_labels_and_art()
