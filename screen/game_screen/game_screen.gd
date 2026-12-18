@@ -3,6 +3,7 @@ extends Control
 
 signal game_over()
 signal round_complete()
+signal won()
 
 enum State {
 	TURN,
@@ -20,9 +21,11 @@ var ShopScene = preload("res://component/board/shop.tscn")
 
 @onready var controls = $Controls
 @onready var card_manager = $CardManager
+@onready var run_state = $RunState
 @onready var money = $MoneyContainer/Money
-@onready var turns_remaining_label = $TurnDiscardContainer/VBox/TurnsRemaining
-@onready var discards_remaining_label = $TurnDiscardContainer/VBox/DiscardsRemaining
+@onready var level_label = $TopLeft/VBox/Level
+@onready var turns_remaining_label = $TopLeft/VBox/VBox/TurnsRemaining
+@onready var discards_remaining_label = $TopLeft/VBox/VBox/DiscardsRemaining
 @onready var rig = $Center/VBox/Rig
 @onready var board = $Center/VBox/BoardAndShop/Board
 @onready var shop = $Center/VBox/BoardAndShop/Shop
@@ -67,19 +70,27 @@ var state: State:
 				push_warning('Game screen - unknown state')
 
 func _ready():
-	_setup_boss()
-	turns_remaining = TURNS
-	discards_remaining = DISCARDS
+	_new_game()
+	_start_round()
+	
+func _new_game():
+	run_state.new_game()
 	money.earn(STARTING_MONEY)
 	deck.setup(CardFactory.create_standard_deck())
+	hand.deck = deck
 	controls.register_slots(hand.get_slots())
 	controls.selection_changed.connect(_on_selection_changed)
-	_setup_turn()
 	hand.card_drawn.connect(controls.register_card)
-	hand_score.hide_score()
-	score.target_score = 100
+	
+func _start_round():
+	level_label.text = 'LEVEL ' + str(run_state.level.number)
+	turns_remaining = TURNS
+	discards_remaining = DISCARDS
 	score.score = 0
-	hand.deck = deck
+	hand_score.hide_score()
+	score.target_score = run_state.level.score
+	_setup_boss()
+	_setup_turn()
 	hand.deal()
 	#hand.get_slots()[0].get_card().grab_focus()
 	
@@ -180,8 +191,10 @@ func _after_turn():
 		is_game_over = true
 		game_over.emit()
 	elif _is_round_complete():
-		print_debug('round complete')
-		round_complete.emit()
+		if run_state.next_round():
+			_start_round()
+		else:
+			won.emit()
 	else:
 		deck.discard(board.take_cards())
 		hand.deal()

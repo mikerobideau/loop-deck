@@ -15,6 +15,7 @@ func _on_new_game():
 	_clear_screen()
 	var game = GameScene.instantiate()
 	_set_screen(game)
+	game.won.connect(_on_game_won)
 	
 func _set_screen(node: Node):
 	active_screen.add_child(node)
@@ -22,3 +23,6 @@ func _set_screen(node: Node):
 func _clear_screen():
 	for child in active_screen.get_children():
 		active_screen.remove_child(child)
+
+func _on_game_won():
+	print_debug('Game won!')

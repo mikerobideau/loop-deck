@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://dbg3rkvwjsr6o"]
+[gd_scene load_steps=14 format=3 uid="uid://dbg3rkvwjsr6o"]
 
 [ext_resource type="Script" path="res://screen/game_screen/game_screen.gd" id="1_8q3pw"]
 [ext_resource type="PackedScene" uid="uid://3vrs0yc1s8lg" path="res://component/hand/hand.tscn" id="2_5af6g"]
 [ext_resource type="Script" path="res://screen/game_screen/controls.gd" id="2_iosp5"]
 [ext_resource type="Script" path="res://screen/game_screen/card_manager.gd" id="2_knte1"]
+[ext_resource type="Script" path="res://screen/game_screen/run_state.gd" id="4_ep2co"]
 [ext_resource type="PackedScene" uid="uid://dek1jv356xfdh" path="res://component/score/score.tscn" id="4_n6cth"]
 [ext_resource type="PackedScene" uid="uid://q5uow2eij5wk" path="res://component/board/rig.tscn" id="5_08ybb"]
 [ext_resource type="PackedScene" uid="uid://b42lcyj35kysu" path="res://deck/deck.tscn" id="5_f37o2"]
@@ -28,6 +29,9 @@ script = ExtResource("2_iosp5")
 [node name="CardManager" type="Node" parent="."]
 script = ExtResource("2_knte1")
 
+[node name="RunState" type="Node" parent="."]
+script = ExtResource("4_ep2co")
+
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -37,20 +41,28 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0.0588235, 1)
 
-[node name="TurnDiscardContainer" type="CenterContainer" parent="."]
+[node name="TopLeft" type="CenterContainer" parent="."]
 custom_minimum_size = Vector2(560, 200)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="VBox" type="VBoxContainer" parent="TurnDiscardContainer"]
+[node name="VBox" type="VBoxContainer" parent="TopLeft"]
 layout_mode = 2
+theme_override_constants/separation = 20
 
-[node name="TurnsRemaining" type="Label" parent="TurnDiscardContainer/VBox"]
+[node name="Level" type="Label" parent="TopLeft/VBox"]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
 
-[node name="DiscardsRemaining" type="Label" parent="TurnDiscardContainer/VBox"]
+[node name="VBox" type="VBoxContainer" parent="TopLeft/VBox"]
+layout_mode = 2
+
+[node name="TurnsRemaining" type="Label" parent="TopLeft/VBox/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+
+[node name="DiscardsRemaining" type="Label" parent="TopLeft/VBox/VBox"]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
 
