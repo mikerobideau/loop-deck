@@ -80,6 +80,7 @@ func _new_game():
 	hand.deck = deck
 	controls.register_slots(hand.get_slots())
 	controls.selection_changed.connect(_on_selection_changed)
+	controls.can_drop = _can_drop
 	hand.card_drawn.connect(controls.register_card)
 	
 func _start_round():
@@ -129,6 +130,10 @@ func _on_discard_button_pressed() -> void:
 		controls.clear_selection()
 		deck.discard(hand.take_cards(cards))
 		hand.deal()
+
+func _can_drop(card: Card, from_slot: Slot, to_slot: Slot) -> bool:
+	var entering_board = board.has_slot(to_slot) and not board.has_slot(from_slot)
+	return not (entering_board and board.is_full())
 		
 #-------------------------------------------------------------------------------
 #SCORING

@@ -1,6 +1,8 @@
 class_name Board
 extends Panel
 
+const MAX_CARDS = 4
+
 @onready var slots = $Slots
 
 func get_cards() -> Array[Card]:
@@ -24,6 +26,9 @@ func get_slots() -> Array[Slot]:
 	slot_nodes.assign(slots.get_children())
 	return slot_nodes
 	
+func has_slot(slot: Slot) -> bool:
+	return slot in get_slots()
+	
 func clear_card_scores():
 	for slot in get_slots():
 		var card = slot.get_card()
@@ -38,3 +43,5 @@ func take_cards() -> Array[CardData]:
 			card.queue_free()
 	return cards
 		
+func is_full() -> bool:
+	return get_cards().size() >= MAX_CARDS
